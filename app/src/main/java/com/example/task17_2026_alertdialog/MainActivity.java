@@ -1,12 +1,16 @@
 package com.example.task17_2026_alertdialog;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -21,6 +25,34 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     Button btn1, btn2, btn3, btn4, btn5;
 
     AlertDialog.Builder adb;
+
+    /**
+     * מנפחת את קובץ התפריט הכללי ומציגה אותו בסרגל העליון.
+     *
+     * @param menu התפריט שבו יוטמעו פריטי התפריט.
+     * @return true כדי להציג את התפריט.
+     */
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main,menu);
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    /**
+     * מטפלת בבחירת פריט מתוך התפריט הכללי ומעבירה למסך הקרדיטים.
+     *
+     * @param item הפריט שנבחר בתפריט.
+     * @return true אם הבחירה טופלה, אחרת מפעיל את התנהגות ברירת המחדל.
+     */
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.menu_credits) {
+            Intent si = new Intent(this, CreditsActivity.class);
+            startActivity(si);
+            return super.onOptionsItemSelected(item);
+        }
+        return super.onOptionsItemSelected(item);
+    }
 
     /**
      * מתודת האתחול של המסך.
